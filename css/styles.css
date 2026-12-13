@@ -1,0 +1,1545 @@
+/* =========================================================
+   LEGIÓN NORTE — ESTILOS PRINCIPALES
+   Archivo: css/styles.css
+   ---------------------------------------------------------
+   Organización:
+   1.  Variables
+   2.  Base y accesibilidad
+   3.  Utilidades (contenedor, secciones, botones)
+   4.  Encabezado y navegación
+   5.  Hero
+   6.  Servicios
+   7.  Trabajos
+   8.  Marcas
+   9.  Quién soy
+   10. Contacto
+   11. Pie de página
+   12. Botón flotante de WhatsApp
+   13. Visor de trabajos
+   14. Media queries
+   15. Movimiento reducido
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. VARIABLES
+   --------------------------------------------------------- */
+:root {
+  /* Colores de marca y superficies */
+  --azul: #14375F;          /* Azul del logo: títulos, hero y pie */
+  --azul-oscuro: #0E243C;   /* Azul más profundo para hover y overlay */
+  --azul-medio: #2C5680;    /* Azul intermedio para íconos y detalles */
+  --papel: #F7F4EE;         /* Fondo cálido general */
+  --papel-suave: #FCFAF5;   /* Fondo apenas más claro para tarjetas */
+  --blanco: #FFFFFF;
+  --ambar: #B97A1E;         /* Acento cálido, inspirado en el banco de trabajo */
+  --ambar-suave: #F3E5CA;
+  --tinta: #1F2A33;         /* Texto principal */
+  --texto-suave: #4E5C68;   /* Texto secundario (contraste AA) */
+  --borde: #E4DDD0;         /* Bordes cálidos y suaves */
+  --verde: #1B7F3B;         /* Solo para WhatsApp */
+  --verde-hover: #14622E;
+
+  /* Tipografías */
+  --fuente-titulos: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fuente-texto: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Medidas */
+  --ancho: 1140px;
+  --radio: 14px;
+  --radio-chico: 10px;
+  --sombra: 0 2px 10px rgba(20, 55, 95, 0.06);
+  --sombra-hover: 0 10px 28px rgba(20, 55, 95, 0.12);
+
+  /* Transiciones: solo propiedades específicas, nunca "all" */
+  --transicion: 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+
+/* ---------------------------------------------------------
+   2. BASE Y ACCESIBILIDAD
+   --------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: rgba(185, 122, 30, 0.18);
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: 1.1875rem;   /* 19 px: texto base cómodo para leer */
+  line-height: 1.65;
+  color: var(--tinta);
+  background-color: var(--papel);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--azul);
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+a,
+button {
+  touch-action: manipulation;
+  /* Deja aire bajo el encabezado fijo al enfocar con teclado. */
+  scroll-margin-top: 6rem;
+}
+
+/* Oculta de verdad los elementos con el atributo hidden */
+[hidden] {
+  display: none !important;
+}
+
+/* Foco visible para teclado */
+:focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: 3px;
+}
+
+/* Selección de texto con el ámbar de la página */
+::selection {
+  background-color: var(--ambar-suave);
+  color: var(--tinta);
+}
+
+/* Barra de desplazamiento discreta */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--papel);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C9BFAE;
+  border: 3px solid var(--papel);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B3A68F;
+}
+
+/* Enlace para saltar al contenido: aparece al usar Tab */
+.salto-contenido {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--blanco);
+  color: var(--azul);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  box-shadow: var(--sombra);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.salto-contenido:focus {
+  top: 1rem;
+}
+
+/* El contenido principal también deja aire bajo el encabezado fijo. */
+#contenido {
+  scroll-margin-top: 6rem;
+}
+
+
+/* ---------------------------------------------------------
+   3. UTILIDADES
+   --------------------------------------------------------- */
+.contenedor {
+  width: min(100% - clamp(2rem, 5vw, 4rem), var(--ancho));
+  margin-inline: auto;
+}
+
+.seccion {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+  scroll-margin-top: 6rem;
+}
+
+.seccion--blanca {
+  background-color: var(--blanco);
+}
+
+.seccion__encabezado {
+  max-width: 68ch;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.seccion__titulo {
+  position: relative;
+  padding-top: 1.25rem;
+  color: var(--azul);
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+}
+
+/* Regla ámbar que marca el inicio de cada sección */
+.seccion__titulo::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 4px;
+  background-color: var(--ambar);
+  border-radius: 2px;
+}
+
+.seccion__bajada {
+  max-width: 62ch;
+  margin-top: 0.9rem;
+  color: var(--texto-suave);
+  font-size: 1.125rem;
+}
+
+/* Botones */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 56px;
+  padding: 0.95rem 1.6rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-family: var(--fuente-titulos);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transicion),
+    transform var(--transicion),
+    box-shadow var(--transicion);
+}
+
+.boton--whatsapp {
+  background-color: var(--verde);
+  color: var(--blanco);
+  box-shadow: 0 6px 18px rgba(27, 127, 59, 0.24);
+}
+
+.boton--whatsapp:hover {
+  background-color: var(--verde-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(20, 98, 46, 0.28);
+}
+
+.boton--whatsapp:active {
+  transform: translateY(0);
+}
+
+.boton__icono {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+}
+
+
+/* ---------------------------------------------------------
+   4. ENCABEZADO Y NAVEGACIÓN
+   --------------------------------------------------------- */
+.encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--blanco);
+  border-bottom: 1px solid var(--borde);
+}
+
+.encabezado__interno {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 76px;
+}
+
+.encabezado__marca {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  transition: opacity var(--transicion);
+}
+
+.encabezado__marca:hover {
+  opacity: 0.82;
+}
+
+.logo {
+  width: auto;
+}
+
+.logo--escritorio {
+  display: none;
+  height: 42px;
+}
+
+.logo--celular {
+  display: block;
+  height: 46px;
+}
+
+/* Botón hamburguesa */
+.menu-boton {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 48px;
+  height: 48px;
+  padding: 11px;
+  background-color: transparent;
+  color: var(--azul);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-chico);
+  cursor: pointer;
+  transition:
+    border-color var(--transicion),
+    background-color var(--transicion);
+}
+
+.menu-boton:hover {
+  border-color: var(--azul-medio);
+  background-color: var(--papel);
+}
+
+.menu-boton__linea {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: currentColor;
+  border-radius: 1px;
+  transition:
+    transform var(--transicion),
+    opacity var(--transicion);
+}
+
+.menu-boton[aria-expanded="true"] .menu-boton__linea:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-boton[aria-expanded="true"] .menu-boton__linea:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-boton[aria-expanded="true"] .menu-boton__linea:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Menú desplegable en celular y tablet */
+.navegacion {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  padding: 0.5rem;
+  max-height: calc(100vh - 6rem);
+  max-height: calc(100dvh - 6rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: 0 16px 40px rgba(20, 55, 95, 0.14);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition:
+    opacity var(--transicion),
+    transform var(--transicion),
+    visibility var(--transicion);
+}
+
+.navegacion--abierta {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.navegacion__lista {
+  display: flex;
+  flex-direction: column;
+}
+
+.navegacion__lista li + li {
+  border-top: 1px solid var(--borde);
+}
+
+.navegacion__lista a {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0.75rem;
+  color: var(--tinta);
+  font-size: 1.125rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transition:
+    color var(--transicion),
+    background-color var(--transicion);
+}
+
+.navegacion__lista a:hover {
+  color: var(--azul);
+  background-color: var(--papel);
+}
+
+
+/* ---------------------------------------------------------
+   5. HERO
+   --------------------------------------------------------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+  background-color: var(--azul);
+  color: var(--blanco);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  scroll-margin-top: 6rem;
+}
+
+.hero__interno {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero__texto {
+  max-width: 640px;
+  min-width: 0;
+}
+
+/* Etiqueta superior del hero */
+.hero__etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.hero__etiqueta::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--ambar);
+  flex: 0 0 auto;
+}
+
+.hero h1 {
+  margin-top: 1.25rem;
+  max-width: 14ch;
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  color: var(--blanco);
+}
+
+.hero__subtitulo {
+  margin-top: 1.25rem;
+  max-width: 52ch;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(1.125rem, 1.8vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.hero__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 2rem;
+}
+
+.hero__enlace {
+  color: var(--blanco);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--transicion);
+}
+
+.hero__enlace:hover {
+  color: #F2D6A8;
+}
+
+/* Vitrina con los celulares */
+.hero__vitrina {
+  display: flex;
+  justify-content: center;
+}
+
+.hero__vitrina-marco {
+  width: min(100%, 360px);
+  padding: 1.25rem;
+  background-color: #FFFDF7;
+  border-radius: 20px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.28);
+  text-align: center;
+}
+
+.hero__vitrina-etiqueta {
+  color: var(--azul);
+  font-family: var(--fuente-titulos);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Comparación antes/después: dibujada con CSS, sin imágenes */
+.hero__comparativa {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(0.75rem, 3vw, 1.25rem);
+  margin-top: 1.25rem;
+}
+
+.telefono {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.telefono__marco {
+  position: relative;
+  width: clamp(96px, 30vw, 136px);
+  padding: 6px;
+  background-color: #151515;
+  border-radius: 24px;
+  box-shadow:
+    0 16px 26px rgba(14, 36, 60, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* Botón lateral del teléfono */
+.telefono__marco::after {
+  content: "";
+  position: absolute;
+  top: 24%;
+  right: -2px;
+  width: 3px;
+  height: 34px;
+  background-color: #2A2A2A;
+  border-radius: 0 2px 2px 0;
+}
+
+.telefono__pantalla {
+  position: relative;
+  aspect-ratio: 9 / 19;
+  overflow: hidden;
+  border-radius: 19px;
+  background-color: #0E243C;
+  isolation: isolate;
+}
+
+/* Brillo de vidrio sobre la pantalla */
+.telefono__pantalla::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.05) 34%,
+    transparent 35%
+  );
+  pointer-events: none;
+}
+
+/* Muesca superior */
+.telefono__muesca {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  z-index: 3;
+  width: 38%;
+  height: 9px;
+  background-color: #151515;
+  border-radius: 999px;
+  transform: translateX(-50%);
+}
+
+/* Pantalla dañada */
+.telefono--roto .telefono__pantalla {
+  background:
+    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.16), transparent 42%),
+    linear-gradient(160deg, #24435F 0%, #142F49 52%, #0A1A2A 100%);
+}
+
+/* Pantalla reparada */
+.telefono--reparado .telefono__pantalla {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(185, 122, 30, 0.22), transparent 62%),
+    linear-gradient(160deg, #2C5680 0%, #14375F 58%, #0E243C 100%);
+}
+
+/* Grietas de la pantalla rota */
+.telefono__grieta {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  color: rgba(255, 255, 255, 0.82);
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.35));
+}
+
+/* Marca de reparación en la pantalla sana */
+.telefono__check {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 42%;
+  height: auto;
+  color: var(--ambar);
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+}
+
+.telefono figcaption {
+  color: var(--texto-suave);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.hero__vitrina-pie {
+  margin-top: 1rem;
+  color: var(--texto-suave);
+  font-size: 1.0625rem;
+}
+
+
+/* ---------------------------------------------------------
+   6. SERVICIOS
+   --------------------------------------------------------- */
+.servicios__grilla {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.tarjeta {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.tarjeta__contenido {
+  min-width: 0;
+}
+
+.tarjeta__icono {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  background-color: #EDF1F6;
+  color: var(--azul);
+  border-radius: 12px;
+}
+
+.tarjeta__icono svg {
+  width: 26px;
+  height: 26px;
+}
+
+.tarjeta__contenido h3 {
+  margin-bottom: 0.4rem;
+  color: var(--azul);
+  font-size: 1.375rem;
+}
+
+.tarjeta__contenido p {
+  color: var(--texto-suave);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+
+/* ---------------------------------------------------------
+   7. TRABAJOS
+   --------------------------------------------------------- */
+.trabajos__grilla {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.trabajo {
+  min-width: 0;
+}
+
+.trabajo__abrir-visor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--transicion);
+}
+
+.trabajo__abrir-visor:hover {
+  transform: translateY(-2px);
+}
+
+.trabajo__marco {
+  display: grid;
+  place-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 1rem;
+  background-color: var(--papel);
+  border: 1px dashed #C9BFAE;
+  border-radius: var(--radio);
+  color: var(--texto-suave);
+  transition:
+    border-color var(--transicion),
+    background-color var(--transicion);
+}
+
+.trabajo__abrir-visor:hover .trabajo__marco {
+  border-color: var(--ambar);
+  background-color: #FFFDF7;
+}
+
+.trabajo__marco svg {
+  color: var(--azul-medio);
+}
+
+.trabajo__marco-texto {
+  font-size: 1.0625rem;
+}
+
+.trabajo__titulo {
+  color: var(--azul);
+  font-family: var(--fuente-titulos);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+.trabajo__detalle {
+  color: var(--texto-suave);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.trabajos__nota {
+  margin-top: 2rem;
+  color: var(--texto-suave);
+  font-size: 1.125rem;
+}
+
+/* Cuando el dueño reemplaza el marco por una foto real */
+.trabajo__foto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+
+/* ---------------------------------------------------------
+   8. MARCAS
+   --------------------------------------------------------- */
+.marcas__lista {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.marca {
+  display: grid;
+  place-items: center;
+  min-height: 92px;
+  padding: 1rem;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-chico);
+  color: var(--azul);
+  font-family: var(--fuente-titulos);
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.marcas__aviso {
+  max-width: 70ch;
+  margin-top: 2rem;
+  color: var(--texto-suave);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+
+/* ---------------------------------------------------------
+   9. QUIÉN SOY
+   --------------------------------------------------------- */
+.persona__interno {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.persona__figura {
+  margin: 0;
+}
+
+.persona__foto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  box-shadow: var(--sombra);
+}
+
+.persona__figura figcaption {
+  margin-top: 0.75rem;
+  color: var(--texto-suave);
+  font-size: 1.0625rem;
+}
+
+.persona__texto {
+  min-width: 0;
+}
+
+.persona__texto .seccion__titulo {
+  margin-bottom: 0.5rem;
+}
+
+.persona__nombre {
+  color: var(--azul);
+  font-family: var(--fuente-titulos);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.persona__titulo-link {
+  margin: 0.5rem 0 1.25rem;
+}
+
+.persona__titulo-pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-chico);
+  color: var(--azul);
+  font-family: var(--fuente-titulos);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  transition:
+    border-color var(--transicion),
+    background-color var(--transicion);
+}
+
+.persona__titulo-pdf:hover {
+  border-color: var(--ambar);
+  background-color: var(--papel);
+}
+
+/* Párrafo biográfico */
+.persona__bio {
+  color: var(--texto-suave);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+.persona__titulo-enlace {
+  color: var(--azul);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  transition: color var(--transicion);
+}
+
+.persona__titulo-enlace:hover {
+  color: var(--azul-oscuro);
+}
+
+
+/* ---------------------------------------------------------
+   10. CONTACTO
+   --------------------------------------------------------- */
+.contacto__lista {
+  display: grid;
+  gap: 1rem;
+}
+
+.contacto__item {
+  display: flex;
+  gap: 1rem;
+  padding: 1.25rem;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.contacto__icono {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  background-color: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-chico);
+  color: var(--azul);
+}
+
+.contacto__icono svg {
+  width: 24px;
+  height: 24px;
+}
+
+.contacto__dato {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.contacto__dato strong {
+  color: var(--azul);
+  font-family: var(--fuente-titulos);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.contacto__dato span,
+.contacto__dato a {
+  color: var(--tinta);
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+.contacto__dato a {
+  color: var(--azul);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  transition: color var(--transicion);
+}
+
+.contacto__dato a:hover {
+  color: var(--azul-oscuro);
+}
+
+.contacto__dato .contacto__nota {
+  color: var(--texto-suave);
+  font-size: 1.0625rem;
+}
+
+.contacto__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.contacto__ayuda {
+  color: var(--texto-suave);
+  font-size: 1.0625rem;
+}
+
+
+/* ---------------------------------------------------------
+   11. PIE DE PÁGINA
+   --------------------------------------------------------- */
+.pie {
+  padding-block: 3rem 7rem;   /* El espacio inferior deja libre el botón flotante */
+  background-color: var(--azul);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.pie__interno {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.pie__marca {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.pie__copy {
+  color: var(--blanco);
+  font-family: var(--fuente-titulos);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.pie__nota {
+  max-width: 48ch;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 1.0625rem;
+}
+
+.pie__enlaces ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+}
+
+.pie__enlaces a {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.0625rem;
+  transition: color var(--transicion);
+}
+
+.pie__enlaces a:hover {
+  color: var(--blanco);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+
+/* ---------------------------------------------------------
+   12. BOTÓN FLOTANTE DE WHATSAPP
+   --------------------------------------------------------- */
+.whatsapp-flotante {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  right: calc(1.25rem + env(safe-area-inset-right, 0px));
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  background-color: var(--verde);
+  color: var(--blanco);
+  border-radius: 50%;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  font-family: var(--fuente-titulos);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--transicion),
+    transform var(--transicion),
+    box-shadow var(--transicion);
+}
+
+.whatsapp-flotante svg {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+}
+
+.whatsapp-flotante__texto {
+  display: none;
+}
+
+.whatsapp-flotante:hover {
+  background-color: var(--verde-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ---------------------------------------------------------
+   13. VISOR DE TRABAJOS
+   --------------------------------------------------------- */
+.visor-trabajos {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  /* La visibilidad cambia al instante para que el foco entre al visor.
+     Solo se anima la opacidad. */
+  transition: opacity var(--transicion);
+}
+
+.visor-trabajos[aria-hidden="false"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.visor__overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(14, 36, 60, 0.8);
+}
+
+.visor__panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 760px);
+  max-height: 90vh;
+  max-height: 90dvh;
+  padding: 4rem 1rem 5rem;
+  background-color: var(--blanco);
+  border-radius: 20px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  transform: translateY(10px) scale(0.98);
+  transition: transform var(--transicion);
+}
+
+.visor-trabajos[aria-hidden="false"] .visor__panel {
+  transform: translateY(0) scale(1);
+}
+
+.visor__cerrar {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background-color: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-chico);
+  color: var(--tinta);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color var(--transicion),
+    color var(--transicion),
+    background-color var(--transicion);
+}
+
+.visor__cerrar:hover {
+  border-color: var(--ambar);
+  background-color: #FFFDF7;
+  color: var(--azul);
+}
+
+.visor__anterior,
+.visor__siguiente {
+  position: absolute;
+  bottom: 1rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background-color: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-chico);
+  color: var(--tinta);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color var(--transicion),
+    color var(--transicion),
+    background-color var(--transicion),
+    opacity var(--transicion);
+}
+
+.visor__anterior {
+  left: 1rem;
+}
+
+.visor__siguiente {
+  right: 1rem;
+}
+
+.visor__anterior:hover:not([disabled]),
+.visor__siguiente:hover:not([disabled]) {
+  border-color: var(--ambar);
+  background-color: #FFFDF7;
+  color: var(--azul);
+}
+
+.visor__anterior[disabled],
+.visor__siguiente[disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.visor__contenido {
+  flex: 1;
+  /* Mantiene un alto estable al pasar de "antes" a "después". */
+  min-height: min(320px, 45dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 0.5rem;
+}
+
+.visor__vista {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.visor__titulo {
+  color: var(--azul);
+  font-family: var(--fuente-titulos);
+  font-size: 1.375rem;
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+.visor__marco-vacio {
+  display: grid;
+  place-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 240px;
+  padding: 1.5rem;
+  background-color: var(--papel);
+  border: 1px dashed #C9BFAE;
+  border-radius: 12px;
+  color: var(--texto-suave);
+}
+
+.visor__marco-vacio svg {
+  width: 40px;
+  height: 40px;
+  color: var(--azul-medio);
+}
+
+.visor__marco-vacio p {
+  font-size: 1.0625rem;
+}
+
+.visor__imagen {
+  width: auto;
+  max-width: 100%;
+  max-height: 50vh;
+  border-radius: 12px;
+}
+
+.visor__descripcion {
+  max-width: 52ch;
+  color: var(--texto-suave);
+  font-size: 1.125rem;
+  overflow-wrap: break-word;
+}
+
+.visor__tarjeta {
+  width: 100%;
+  max-width: 520px;
+  padding: 1.5rem;
+  background-color: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+
+.visor__titulo-arreglo {
+  margin-bottom: 0.5rem;
+  color: var(--azul);
+  font-family: var(--fuente-titulos);
+  font-size: 1.25rem;
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+.visor__detalle-arreglo {
+  color: var(--texto-suave);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.visor__indicador {
+  margin-top: 0.75rem;
+  color: var(--texto-suave);
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* Bloquea el scroll de la página mientras el visor está abierto */
+body.modal-abierto {
+  overflow: hidden;
+}
+
+
+/* ---------------------------------------------------------
+   14. MEDIA QUERIES
+   --------------------------------------------------------- */
+
+/* --- Tabletas y pantallas medianas --- */
+@media (min-width: 600px) {
+  .whatsapp-flotante {
+    width: auto;
+    height: auto;
+    min-height: 60px;
+    padding: 0 1.25rem;
+    border-radius: 999px;
+  }
+
+  .whatsapp-flotante__texto {
+    display: inline;
+  }
+}
+
+@media (min-width: 700px) {
+  .servicios__grilla {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .trabajos__grilla {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .marcas__lista {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .contacto__lista {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .pie__interno {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .pie__enlaces ul {
+    justify-content: flex-end;
+  }
+
+  .visor__panel {
+    padding: 4rem 4.5rem 1.5rem;
+  }
+
+  .visor__anterior,
+  .visor__siguiente {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+
+  .visor__anterior {
+    left: 0.75rem;
+  }
+
+  .visor__siguiente {
+    right: 0.75rem;
+  }
+
+  .visor__contenido {
+    padding: 0;
+  }
+}
+
+/* --- Escritorio --- */
+@media (min-width: 900px) {
+  .logo--escritorio {
+    display: block;
+  }
+
+  .logo--celular {
+    display: none;
+  }
+
+  .menu-boton {
+    display: none;
+  }
+
+  .navegacion {
+    position: static;
+    padding: 0;
+    max-height: none;
+    overflow: visible;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .navegacion__lista {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .navegacion__lista li + li {
+    border-top: 0;
+  }
+
+  .navegacion__lista a {
+    position: relative;
+    display: inline-flex;
+    min-height: 44px;
+    padding: 0.5rem 0;
+    font-size: 1.0625rem;
+  }
+
+  .navegacion__lista a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--ambar);
+    border-radius: 1px;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--transicion);
+  }
+
+  .navegacion__lista a:hover {
+    background-color: transparent;
+  }
+
+  .navegacion__lista a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .hero__interno {
+    grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+    gap: 4rem;
+  }
+
+  .hero__vitrina {
+    justify-content: flex-end;
+  }
+
+  .persona__interno {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   15. MOVIMIENTO REDUCIDO
+   La página no tiene animaciones imprescindibles: solo se
+   desactivan las transiciones y el desplazamiento suave.
+   --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

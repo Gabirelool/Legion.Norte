@@ -1,0 +1,16 @@
+﻿FOTOS DE TRABAJOS
+=================
+Guardá acá las fotos de los trabajos realizados, con nombres simples y sin espacios:
+
+  trabajo-01.jpg
+  trabajo-02.jpg
+  trabajo-03.jpg
+
+Después, en index.html, buscá la sección "Trabajos realizados" y reemplazá el
+marco vacío de cada trabajo por una imagen:
+
+  <img class="trabajo__foto" src="assets/img/trabajos/trabajo-01.jpg"
+       alt="Cambio de módulo en un Samsung" width="800" height="600" loading="lazy">
+
+También podés completar la descripción de cada trabajo en el atributo
+data-trabajo-descripcion del botón que abre el visor.
