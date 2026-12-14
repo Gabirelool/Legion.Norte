@@ -737,7 +737,7 @@ button {
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: clamp(84px, 9vw, 120px);
+  width: clamp(126px, 13.5vw, 180px);
   aspect-ratio: 1;
   overflow: hidden;
   background-color: #E8EFF9;
