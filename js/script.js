@@ -12,6 +12,7 @@
    6) Hace aparecer y ocultar los elementos de cada sección al
       desplazarse, así el efecto se repite al ir y volver.
    7) Abre las tarjetas de Trabajos con el scroll en pantallas anchas.
+   8) Hace crecer la barra de progreso azul sobre cada título.
 
    Sin JavaScript, los enlaces de ancla y el contenido siguen
    funcionando. El visor y las animaciones son mejoras progresivas.
@@ -506,9 +507,9 @@
   /* ---------------------------------------------------------
      7. TRABAJOS: TARJETAS QUE SE ABREN AL ENTRAR EN PANTALLA
      En pantallas anchas las tres tarjetas arrancan apiladas en
-     el centro de la grilla. Cuando la sección empieza a verse,
-     se separan hasta su posición natural. Al salir vuelven a
-     apilarse (sin animación) para repetir el efecto al volver.
+     el centro de la grilla. Cuando la sección se ve, se separan
+     hasta su posición natural y, al salir, vuelven al centro con
+     una transición suave para repetir el efecto al volver.
      --------------------------------------------------------- */
   (function () {
     var seccion = document.getElementById("trabajos");
@@ -546,7 +547,7 @@
       });
     }
 
-    function medir() {
+    function medir(mantenerAbierto) {
       // Se mide con las tarjetas en su posición natural y sin transición.
       seccion.classList.add("trabajos--sin-transicion", "trabajos--abierto");
 
@@ -569,8 +570,13 @@
         tarjeta.style.setProperty("--retraso-trabajo", (indice * 90) + "ms");
       });
 
-      // Vuelve al estado apilado antes de habilitar las transiciones.
-      seccion.classList.remove("trabajos--abierto");
+      // Vuelve al estado apilado antes de habilitar las transiciones,
+      // salvo que las tarjetas ya estuvieran abiertas (por ejemplo, al
+      // redimensionar la ventana): así no se ve un salto.
+      if (!mantenerAbierto) {
+        seccion.classList.remove("trabajos--abierto");
+      }
+
       void seccion.offsetWidth; // fuerza el cálculo de estilos
       seccion.classList.remove("trabajos--sin-transicion");
     }
@@ -583,23 +589,20 @@
       observador = new IntersectionObserver(
         function (entradas) {
           entradas.forEach(function (entrada) {
-            if (entrada.isIntersecting) {
+            var visible = entrada.intersectionRatio;
+
+            if (visible >= 0.9) {
               // La sección ya se ve: las tarjetas van a su lugar.
               seccion.classList.add("trabajos--abierto");
-              return;
+            } else if (visible <= 0.45) {
+              // Se apilan de nuevo con la transición suave, no de golpe.
+              seccion.classList.remove("trabajos--abierto");
             }
-
-            // Al salir se apilan otra vez, sin animación, para que el
-            // efecto se repita cuando la sección vuelva a entrar.
-            seccion.classList.add("trabajos--sin-transicion");
-            seccion.classList.remove("trabajos--abierto");
-            void seccion.offsetWidth;
-            seccion.classList.remove("trabajos--sin-transicion");
           });
         },
         {
           rootMargin: "0px 0px -10% 0px",
-          threshold: 0.9
+          threshold: [0, 0.45, 0.9]
         }
       );
 
@@ -625,7 +628,7 @@
       }
 
       seccion.classList.add("trabajos--animado");
-      medir();
+      medir(seccion.classList.contains("trabajos--abierto"));
       observar();
     }
 
@@ -658,6 +661,74 @@
     }
 
     configurar();
+  })();
+
+
+  /* ---------------------------------------------------------
+     8. BARRA DE PROGRESO DE LOS TÍTULOS
+     La barra azul sobre cada título crece con el avance de la
+     página: cuanto más abajo se está, más larga se ve.
+     --------------------------------------------------------- */
+  (function () {
+    var titulos = document.querySelectorAll(".seccion__titulo");
+
+    if (!titulos.length) {
+      return;
+    }
+
+    var minimo = 28;
+    var maximo = 112;
+    var turno = 0;
+
+    function pintar() {
+      turno = 0;
+
+      var recorrido = document.documentElement.scrollHeight - window.innerHeight;
+      var progreso = recorrido > 0 ? window.scrollY / recorrido : 1;
+
+      if (progreso < 0) {
+        progreso = 0;
+      } else if (progreso > 1) {
+        progreso = 1;
+      }
+
+      var ancho = (minimo + (maximo - minimo) * progreso).toFixed(1) + "px";
+
+      titulos.forEach(function (titulo) {
+        titulo.style.setProperty("--barra-progreso", ancho);
+      });
+    }
+
+    function pedirPintura() {
+      if (turno) {
+        return;
+      }
+
+      turno = window.requestAnimationFrame(pintar);
+    }
+
+    // Con movimiento reducido queda la barra completa definida por CSS.
+    if (prefiereMenosMovimiento.matches) {
+      return;
+    }
+
+    window.addEventListener("scroll", pedirPintura, { passive: true });
+    window.addEventListener("resize", pedirPintura);
+    window.addEventListener("load", pedirPintura);
+
+    if (typeof prefiereMenosMovimiento.addEventListener === "function") {
+      prefiereMenosMovimiento.addEventListener("change", function () {
+        if (prefiereMenosMovimiento.matches) {
+          titulos.forEach(function (titulo) {
+            titulo.style.removeProperty("--barra-progreso");
+          });
+        } else {
+          pedirPintura();
+        }
+      });
+    }
+
+    pintar();
   })();
 
 })();

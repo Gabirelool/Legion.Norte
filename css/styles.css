@@ -27,17 +27,18 @@
    --------------------------------------------------------- */
 :root {
   /* Colores de marca y superficies */
-  --azul: #14375F;          /* Azul del logo: títulos, hero y pie */
-  --azul-oscuro: #0E243C;   /* Azul más profundo para hover y overlay */
-  --azul-medio: #2C5680;    /* Azul intermedio para íconos y detalles */
-  --papel: #F7F4EE;         /* Fondo cálido general */
-  --papel-suave: #FCFAF5;   /* Fondo apenas más claro para tarjetas */
+  --azul: #01174E;          /* Azul exacto del logo: títulos, hero y pie */
+  --azul-oscuro: #000B28;   /* Azul más profundo para hover y overlay */
+  --azul-medio: #2C4F8A;    /* Azul intermedio para íconos y detalles */
+  --azul-suave: #D9E4F3;    /* Tinte azul claro para pistas y detalles */
+  --papel: #F2F5FA;         /* Fondo frío general, sin crema */
+  --papel-suave: #FFFFFF;   /* Fondo más claro para tarjetas */
   --blanco: #FFFFFF;
-  --ambar: #B97A1E;         /* Acento cálido, inspirado en el banco de trabajo */
-  --ambar-suave: #F3E5CA;
-  --tinta: #1F2A33;         /* Texto principal */
-  --texto-suave: #4E5C68;   /* Texto secundario (contraste AA) */
-  --borde: #E4DDD0;         /* Bordes cálidos y suaves */
+  --ambar: #01174E;         /* Acento: el mismo azul del logo */
+  --ambar-suave: #D9E4F3;
+  --tinta: #1C2836;         /* Texto principal */
+  --texto-suave: #47576B;   /* Texto secundario (contraste AA) */
+  --borde: #DCE3ED;         /* Bordes fríos y suaves */
   --verde: #1B7F3B;         /* Solo para WhatsApp */
   --verde-hover: #14622E;
 
@@ -49,8 +50,8 @@
   --ancho: 1140px;
   --radio: 14px;
   --radio-chico: 10px;
-  --sombra: 0 2px 10px rgba(20, 55, 95, 0.06);
-  --sombra-hover: 0 10px 28px rgba(20, 55, 95, 0.12);
+  --sombra: 0 2px 10px rgba(1, 23, 78, 0.06);
+  --sombra-hover: 0 10px 28px rgba(1, 23, 78, 0.12);
 
   /* Transiciones: solo propiedades específicas, nunca "all" */
   --transicion: 180ms cubic-bezier(0.2, 0, 0, 1);
@@ -74,7 +75,7 @@ html {
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
-  -webkit-tap-highlight-color: rgba(185, 122, 30, 0.18);
+  -webkit-tap-highlight-color: rgba(1, 23, 78, 0.14);
 }
 
 body {
@@ -147,7 +148,12 @@ button {
   outline-offset: 3px;
 }
 
-/* Selección de texto con el ámbar de la página */
+/* Sobre fondos azules el foco necesita ser claro para no perderse. */
+.hero :focus-visible,
+.pie :focus-visible {
+  outline-color: var(--blanco);
+}
+
 ::selection {
   background-color: var(--ambar-suave);
   color: var(--tinta);
@@ -163,13 +169,13 @@ button {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C9BFAE;
+  background: #C3D0E2;
   border: 3px solid var(--papel);
   border-radius: 6px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #B3A68F;
+  background: #A9BBD3;
 }
 
 /* Enlace para saltar al contenido: aparece al usar Tab */
@@ -227,16 +233,29 @@ button {
   font-size: clamp(1.9rem, 4vw, 2.6rem);
 }
 
-/* Regla ámbar que marca el inicio de cada sección */
+/* Barra de progreso sobre cada título: pista azul claro + avance azul.
+   El ancho del avance lo actualiza el JavaScript con el scroll. */
 .seccion__titulo::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
-  width: 48px;
+  width: 112px;
   height: 4px;
-  background-color: var(--ambar);
+  background-color: var(--azul-suave);
   border-radius: 2px;
+}
+
+.seccion__titulo::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--barra-progreso, 112px);
+  height: 4px;
+  background-color: var(--azul);
+  border-radius: 2px;
+  transition: width 120ms linear;
 }
 
 .seccion__bajada {
@@ -398,7 +417,7 @@ button {
   background-color: var(--blanco);
   border: 1px solid var(--borde);
   border-radius: var(--radio);
-  box-shadow: 0 16px 40px rgba(20, 55, 95, 0.14);
+  box-shadow: 0 16px 40px rgba(1, 23, 78, 0.14);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-6px);
@@ -504,7 +523,7 @@ button {
 }
 
 .hero__enlace:hover {
-  color: #F2D6A8;
+  color: #BFD4F2;
 }
 
 /* Vitrina con los celulares */
@@ -551,7 +570,7 @@ button {
   width: 52px;
   height: 52px;
   flex: 0 0 auto;
-  background-color: #EDF1F6;
+  background-color: #E8EFF9;
   color: var(--azul);
   border-radius: 12px;
 }
@@ -613,7 +632,7 @@ button {
   aspect-ratio: 4 / 3;
   padding: 1rem;
   background-color: var(--papel);
-  border: 1px dashed #C9BFAE;
+  border: 1px dashed #C7D4E6;
   border-radius: var(--radio);
   color: var(--texto-suave);
   transition:
@@ -623,7 +642,7 @@ button {
 
 .trabajo__abrir-visor:hover .trabajo__marco {
   border-color: var(--ambar);
-  background-color: #FFFDF7;
+  background-color: #F3F7FD;
 }
 
 .trabajo__marco svg {
@@ -1010,7 +1029,7 @@ button {
 .visor__overlay {
   position: absolute;
   inset: 0;
-  background-color: rgba(14, 36, 60, 0.8);
+  background-color: rgba(1, 23, 78, 0.82);
 }
 
 .visor__panel {
@@ -1058,7 +1077,7 @@ button {
 
 .visor__cerrar:hover {
   border-color: var(--ambar);
-  background-color: #FFFDF7;
+  background-color: #F3F7FD;
   color: var(--azul);
 }
 
@@ -1097,7 +1116,7 @@ button {
 .visor__anterior:hover:not([disabled]),
 .visor__siguiente:hover:not([disabled]) {
   border-color: var(--ambar);
-  background-color: #FFFDF7;
+  background-color: #F3F7FD;
   color: var(--azul);
 }
 
@@ -1139,7 +1158,7 @@ button {
   min-height: 240px;
   padding: 1.5rem;
   background-color: var(--papel);
-  border: 1px dashed #C9BFAE;
+  border: 1px dashed #C7D4E6;
   border-radius: 12px;
   color: var(--texto-suave);
 }
@@ -1264,10 +1283,12 @@ body.modal-abierto {
 .trabajos--animado:not(.trabajos--abierto) .trabajo__titulo,
 .trabajos--animado:not(.trabajos--abierto) .trabajo__detalle {
   opacity: 0;
+  /* Al cerrarse, el texto se va rápido para no quedar flotando. */
+  transition-duration: 200ms;
+  transition-delay: 0ms;
 }
 
-/* Al salir de pantalla se apilan otra vez sin animación: así el
-   efecto se repite cuando la sección vuelve a entrar. */
+/* Al medir, las tarjetas se acomodan sin transición. */
 .trabajos--sin-transicion .trabajo,
 .trabajos--sin-transicion .trabajo__titulo,
 .trabajos--sin-transicion .trabajo__detalle {
