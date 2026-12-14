@@ -906,7 +906,7 @@ button {
    10. PIE DE PÁGINA
    --------------------------------------------------------- */
 .pie {
-  padding-block: 3rem 7rem;   /* El espacio inferior deja libre el botón flotante */
+  padding-block: 2rem 5rem;   /* Reducido ~30%; espacio inferior para botón flotante */
   background-color: var(--azul);
   color: rgba(255, 255, 255, 0.85);
 }
