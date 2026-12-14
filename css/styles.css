@@ -16,8 +16,9 @@
    11. Pie de página
    12. Botón flotante de WhatsApp
    13. Visor de trabajos
-   14. Media queries
-   15. Movimiento reducido
+   14. Animaciones de desplazamiento
+   15. Media queries
+   16. Movimiento reducido
    ========================================================= */
 
 
@@ -53,6 +54,9 @@
 
   /* Transiciones: solo propiedades específicas, nunca "all" */
   --transicion: 180ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* Alto del encabezado fijo. El JavaScript lo actualiza al medirlo. */
+  --alto-encabezado: 76px;
 }
 
 
@@ -447,7 +451,7 @@ button {
 .hero {
   position: relative;
   overflow: hidden;
-  padding-block: clamp(3.5rem, 8vw, 6rem);
+  padding-block: clamp(3.5rem, 8vw);
   background-color: var(--azul);
   color: var(--blanco);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
@@ -531,153 +535,13 @@ button {
   justify-content: center;
 }
 
-.hero__vitrina-marco {
+/* Foto del celular con la pantalla partida.
+   La imagen tiene fondo transparente: el celular se ve directamente
+   sobre el fondo azul del hero, sin marco ni etiquetas. */
+.hero__foto {
+  display: block;
   width: min(100%, 360px);
-  padding: 1.25rem;
-  background-color: #FFFDF7;
-  border-radius: 20px;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.28);
-  text-align: center;
-}
-
-.hero__vitrina-etiqueta {
-  color: var(--azul);
-  font-family: var(--fuente-titulos);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-/* Comparación antes/después: dibujada con CSS, sin imágenes */
-.hero__comparativa {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: clamp(0.75rem, 3vw, 1.25rem);
-  margin-top: 1.25rem;
-}
-
-.telefono {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.55rem;
-  margin: 0;
-}
-
-.telefono__marco {
-  position: relative;
-  width: clamp(96px, 30vw, 136px);
-  padding: 6px;
-  background-color: #151515;
-  border-radius: 24px;
-  box-shadow:
-    0 16px 26px rgba(14, 36, 60, 0.22),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-}
-
-/* Botón lateral del teléfono */
-.telefono__marco::after {
-  content: "";
-  position: absolute;
-  top: 24%;
-  right: -2px;
-  width: 3px;
-  height: 34px;
-  background-color: #2A2A2A;
-  border-radius: 0 2px 2px 0;
-}
-
-.telefono__pantalla {
-  position: relative;
-  aspect-ratio: 9 / 19;
-  overflow: hidden;
-  border-radius: 19px;
-  background-color: #0E243C;
-  isolation: isolate;
-}
-
-/* Brillo de vidrio sobre la pantalla */
-.telefono__pantalla::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.2) 0%,
-    rgba(255, 255, 255, 0.05) 34%,
-    transparent 35%
-  );
-  pointer-events: none;
-}
-
-/* Muesca superior */
-.telefono__muesca {
-  position: absolute;
-  top: 7px;
-  left: 50%;
-  z-index: 3;
-  width: 38%;
-  height: 9px;
-  background-color: #151515;
-  border-radius: 999px;
-  transform: translateX(-50%);
-}
-
-/* Pantalla dañada */
-.telefono--roto .telefono__pantalla {
-  background:
-    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.16), transparent 42%),
-    linear-gradient(160deg, #24435F 0%, #142F49 52%, #0A1A2A 100%);
-}
-
-/* Pantalla reparada */
-.telefono--reparado .telefono__pantalla {
-  background:
-    radial-gradient(circle at 50% 45%, rgba(185, 122, 30, 0.22), transparent 62%),
-    linear-gradient(160deg, #2C5680 0%, #14375F 58%, #0E243C 100%);
-}
-
-/* Grietas de la pantalla rota */
-.telefono__grieta {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  color: rgba(255, 255, 255, 0.82);
-  stroke: currentColor;
-  stroke-width: 1.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.35));
-}
-
-/* Marca de reparación en la pantalla sana */
-.telefono__check {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 2;
-  width: 42%;
   height: auto;
-  color: var(--ambar);
-  transform: translate(-50%, -50%);
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
-}
-
-.telefono figcaption {
-  color: var(--texto-suave);
-  font-size: 1.0625rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.hero__vitrina-pie {
-  margin-top: 1rem;
-  color: var(--texto-suave);
-  font-size: 1.0625rem;
 }
 
 
@@ -1366,10 +1230,75 @@ body.modal-abierto {
 
 
 /* ---------------------------------------------------------
-   14. MEDIA QUERIES
+   14. ANIMACIONES DE DESPLAZAMIENTO
+   Las dos animaciones son una mejora: las clases que las
+   activan las agrega JavaScript. Si el script no corre, o si
+   el sistema pide menos movimiento, el contenido se ve
+   directamente en su posición final.
+   --------------------------------------------------------- */
+
+/* --- 14.1 Aparición suave al entrar en pantalla --- */
+.revelar {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 620ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--revelar-retraso, 0ms);
+}
+
+.revelar--visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- 14.2 Trabajos: tarjetas apiladas que se abren con el scroll --- */
+.trabajos__pin {
+  position: relative;
+}
+
+/* La animación solo se activa en pantallas anchas, desde JavaScript. */
+.trabajos--animado {
+  padding-block: 0;
+}
+
+/* La altura extra es el recorrido de scroll que pide JavaScript. */
+.trabajos--animado .trabajos__pin {
+  height: calc(100vh - var(--alto-encabezado) + var(--recorrido, 90vh));
+  height: calc(100dvh - var(--alto-encabezado) + var(--recorrido, 90vh));
+}
+
+/* El escenario queda fijo mientras dura el recorrido. */
+.trabajos--animado .trabajos__escenario {
+  position: sticky;
+  top: var(--alto-encabezado);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - var(--alto-encabezado));
+  height: calc(100dvh - var(--alto-encabezado));
+  padding-block: 1.5rem;
+  overflow: hidden;
+}
+
+/* Avisa al navegador que estas tarjetas se mueven con transform. */
+.trabajos--animado .trabajo {
+  will-change: transform, opacity;
+}
+
+
+/* ---------------------------------------------------------
+   15. MEDIA QUERIES
    --------------------------------------------------------- */
 
 /* --- Tabletas y pantallas medianas --- */
+
+@media (max-width: 400px) {
+    .hero__foto {
+        display: none;
+    }
+}
+
 @media (min-width: 600px) {
   .whatsapp-flotante {
     width: auto;
@@ -1525,9 +1454,9 @@ body.modal-abierto {
 
 
 /* ---------------------------------------------------------
-   15. MOVIMIENTO REDUCIDO
-   La página no tiene animaciones imprescindibles: solo se
-   desactivan las transiciones y el desplazamiento suave.
+   16. MOVIMIENTO REDUCIDO
+   Toda la página queda quieta y visible: las transiciones se
+   desactivan y los efectos de scroll no se activan.
    --------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -1541,5 +1470,34 @@ body.modal-abierto {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* Por si el código activara las animaciones igual: todo queda
+     visible y en su posición final. */
+  .revelar,
+  .revelar--visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .trabajo {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .trabajos--animado {
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .trabajos--animado .trabajos__pin {
+    height: auto;
+  }
+
+  .trabajos--animado .trabajos__escenario {
+    position: static;
+    height: auto;
+    padding-block: 0;
+    overflow: visible;
   }
 }

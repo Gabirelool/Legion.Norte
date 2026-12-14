@@ -174,52 +174,16 @@
           </div>
         </div>
 
-        <!-- Vitrina con una comparación antes/después dibujada con CSS.
-             No usa capturas de la página anterior dentro de los teléfonos. -->
+        <!-- Foto del celular con la pantalla partida:
+             la mitad izquierda intacta y la mitad derecha astillada.
+             Imagen con fondo transparente: el celular se ve directamente
+             sobre el fondo azul del hero. -->
         <div class="hero__vitrina">
-          <div class="hero__vitrina-marco">
-            <p class="hero__vitrina-etiqueta">Antes y después</p>
-
-            <div class="hero__comparativa"
-                 role="img"
-                 aria-label="Comparación: un celular con la pantalla rota y otro con la pantalla reparada.">
-              <figure class="telefono telefono--roto">
-                <div class="telefono__marco">
-                  <div class="telefono__pantalla">
-                    <span class="telefono__muesca" aria-hidden="true"></span>
-                    <svg class="telefono__grieta" viewBox="0 0 120 260" fill="none"
-                         aria-hidden="true" focusable="false">
-                      <path d="M18 24 L52 78 L44 120 L70 150 L60 196 L82 232"></path>
-                      <path d="M52 78 L86 66"></path>
-                      <path d="M44 120 L16 138"></path>
-                      <path d="M70 150 L98 142"></path>
-                      <path d="M60 196 L34 210"></path>
-                      <path d="M18 24 L6 54"></path>
-                      <path d="M82 232 L96 250"></path>
-                    </svg>
-                  </div>
-                </div>
-                <figcaption>Antes</figcaption>
-              </figure>
-
-              <figure class="telefono telefono--reparado">
-                <div class="telefono__marco">
-                  <div class="telefono__pantalla">
-                    <span class="telefono__muesca" aria-hidden="true"></span>
-                    <svg class="telefono__check" viewBox="0 0 24 24"
-                         aria-hidden="true" focusable="false">
-                      <circle cx="12" cy="12" r="10" fill="currentColor"></circle>
-                      <path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="#FFFFFF"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg>
-                  </div>
-                </div>
-                <figcaption>Después</figcaption>
-              </figure>
-            </div>
-
-            <p class="hero__vitrina-pie">Ejemplos de reparación de pantalla</p>
-          </div>
+          <img class="hero__foto"
+               src="assets/img/hero-pantalla-rota.png"
+               alt="Celular con la pantalla partida: la mitad izquierda funciona con normalidad y la mitad derecha está astillada, con trozos de vidrio hacia un costado."
+               width="1024" height="1365"
+               fetchpriority="high" decoding="async">
         </div>
 
       </div>
@@ -303,87 +267,96 @@
          Hay tres espacios. Las fotos todavía no están cargadas:
          cuando las tengas, reemplazá el marco por una imagen
          (ver assets/img/trabajos/LEEME.txt).
+
+         El escenario es el bloque que se fija en pantalla mientras
+         se abren las tarjetas. La animación la activa JavaScript
+         solo en pantallas anchas: sin JavaScript se ve la grilla
+         normal, igual que siempre.
          ========================================================= -->
-    <section id="trabajos" class="seccion seccion--blanca">
-      <div class="contenedor">
-        <div class="seccion__encabezado">
-          <h2 class="seccion__titulo">Trabajos realizados</h2>
-          <p class="seccion__bajada">
-            Una muestra de los arreglos que hacemos en el taller. Cada trabajo
-            abre una vista con el antes y el detalle de la reparación.
-          </p>
+    <section id="trabajos" class="seccion seccion--blanca trabajos">
+      <div class="trabajos__pin">
+        <div class="trabajos__escenario">
+          <div class="contenedor">
+            <div class="seccion__encabezado">
+              <h2 class="seccion__titulo">Trabajos realizados</h2>
+              <p class="seccion__bajada">
+                Una muestra de los arreglos que hacemos en el taller. Cada trabajo
+                abre una vista con el antes y el detalle de la reparación.
+              </p>
+            </div>
+
+            <ul class="trabajos__grilla">
+
+              <!-- COMPLETAR: reemplazar por la foto real y la descripción del trabajo 1 -->
+              <li class="trabajo">
+                <button type="button" class="trabajo__abrir-visor"
+                        data-trabajo-id="1"
+                        data-trabajo-titulo="Cambio de módulo"
+                        data-trabajo-antes=""
+                        data-trabajo-descripcion="[COMPLETAR: descripción del trabajo 1]"
+                        data-trabajo-detalle="[COMPLETAR: detalle de la reparación 1]">
+                  <span class="trabajo__marco" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor"
+                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                      <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
+                      <circle cx="12" cy="13" r="3"></circle>
+                    </svg>
+                    <span class="trabajo__marco-texto">Foto del trabajo</span>
+                  </span>
+                  <span class="trabajo__titulo">Cambio de módulo</span>
+                  <span class="trabajo__detalle">Pantalla nueva y pruebas de funcionamiento.</span>
+                </button>
+              </li>
+
+              <!-- COMPLETAR: reemplazar por la foto real y la descripción del trabajo 2 -->
+              <li class="trabajo">
+                <button type="button" class="trabajo__abrir-visor"
+                        data-trabajo-id="2"
+                        data-trabajo-titulo="Reparación del pin de carga"
+                        data-trabajo-antes=""
+                        data-trabajo-descripcion="[COMPLETAR: descripción del trabajo 2]"
+                        data-trabajo-detalle="[COMPLETAR: detalle de la reparación 2]">
+                  <span class="trabajo__marco" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor"
+                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                      <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
+                      <circle cx="12" cy="13" r="3"></circle>
+                    </svg>
+                    <span class="trabajo__marco-texto">Foto del trabajo</span>
+                  </span>
+                  <span class="trabajo__titulo">Reparación del pin de carga</span>
+                  <span class="trabajo__detalle">Limpieza y reparación del conector de carga.</span>
+                </button>
+              </li>
+
+              <!-- COMPLETAR: reemplazar por la foto real y la descripción del trabajo 3 -->
+              <li class="trabajo">
+                <button type="button" class="trabajo__abrir-visor"
+                        data-trabajo-id="3"
+                        data-trabajo-titulo="Microsoldadura"
+                        data-trabajo-antes=""
+                        data-trabajo-descripcion="[COMPLETAR: descripción del trabajo 3]"
+                        data-trabajo-detalle="[COMPLETAR: detalle de la reparación 3]">
+                  <span class="trabajo__marco" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor"
+                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                      <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
+                      <circle cx="12" cy="13" r="3"></circle>
+                    </svg>
+                    <span class="trabajo__marco-texto">Foto del trabajo</span>
+                  </span>
+                  <span class="trabajo__titulo">Microsoldadura</span>
+                  <span class="trabajo__detalle">Reparación de componentes en placa.</span>
+                </button>
+              </li>
+
+            </ul>
+
+            <p class="trabajos__nota">
+              ¿Querés ver un trabajo en particular? Escribinos por WhatsApp y te contamos.
+            </p>
+          </div>
         </div>
-
-        <ul class="trabajos__grilla">
-
-          <!-- COMPLETAR: reemplazar por la foto real y la descripción del trabajo 1 -->
-          <li class="trabajo">
-            <button type="button" class="trabajo__abrir-visor"
-                    data-trabajo-id="1"
-                    data-trabajo-titulo="Cambio de módulo"
-                    data-trabajo-antes=""
-                    data-trabajo-descripcion="[COMPLETAR: descripción del trabajo 1]"
-                    data-trabajo-detalle="[COMPLETAR: detalle de la reparación 1]">
-              <span class="trabajo__marco" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor"
-                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
-                  <circle cx="12" cy="13" r="3"></circle>
-                </svg>
-                <span class="trabajo__marco-texto">Foto del trabajo</span>
-              </span>
-              <span class="trabajo__titulo">Cambio de módulo</span>
-              <span class="trabajo__detalle">Pantalla nueva y pruebas de funcionamiento.</span>
-            </button>
-          </li>
-
-          <!-- COMPLETAR: reemplazar por la foto real y la descripción del trabajo 2 -->
-          <li class="trabajo">
-            <button type="button" class="trabajo__abrir-visor"
-                    data-trabajo-id="2"
-                    data-trabajo-titulo="Reparación del pin de carga"
-                    data-trabajo-antes=""
-                    data-trabajo-descripcion="[COMPLETAR: descripción del trabajo 2]"
-                    data-trabajo-detalle="[COMPLETAR: detalle de la reparación 2]">
-              <span class="trabajo__marco" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor"
-                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
-                  <circle cx="12" cy="13" r="3"></circle>
-                </svg>
-                <span class="trabajo__marco-texto">Foto del trabajo</span>
-              </span>
-              <span class="trabajo__titulo">Reparación del pin de carga</span>
-              <span class="trabajo__detalle">Limpieza y reparación del conector de carga.</span>
-            </button>
-          </li>
-
-          <!-- COMPLETAR: reemplazar por la foto real y la descripción del trabajo 3 -->
-          <li class="trabajo">
-            <button type="button" class="trabajo__abrir-visor"
-                    data-trabajo-id="3"
-                    data-trabajo-titulo="Microsoldadura"
-                    data-trabajo-antes=""
-                    data-trabajo-descripcion="[COMPLETAR: descripción del trabajo 3]"
-                    data-trabajo-detalle="[COMPLETAR: detalle de la reparación 3]">
-              <span class="trabajo__marco" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor"
-                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
-                  <circle cx="12" cy="13" r="3"></circle>
-                </svg>
-                <span class="trabajo__marco-texto">Foto del trabajo</span>
-              </span>
-              <span class="trabajo__titulo">Microsoldadura</span>
-              <span class="trabajo__detalle">Reparación de componentes en placa.</span>
-            </button>
-          </li>
-
-        </ul>
-
-        <p class="trabajos__nota">
-          ¿Querés ver un trabajo en particular? Escribinos por WhatsApp y te contamos.
-        </p>
       </div>
     </section>
 
