@@ -10,15 +10,14 @@
    5.  Hero
    6.  Servicios
    7.  Trabajos
-   8.  Marcas
-   9.  Quién soy
-   10. Contacto
-   11. Pie de página
-   12. Botón flotante de WhatsApp
-   13. Visor de trabajos
-   14. Animaciones de desplazamiento
-   15. Media queries
-   16. Movimiento reducido
+   8.  Quién soy
+   9.  Contacto
+   10. Pie de página
+   11. Botón flotante de WhatsApp
+   12. Visor de trabajos
+   13. Animaciones de desplazamiento
+   14. Media queries
+   15. Movimiento reducido
    ========================================================= */
 
 
@@ -686,40 +685,7 @@ button {
 
 
 /* ---------------------------------------------------------
-   8. MARCAS
-   --------------------------------------------------------- */
-.marcas__lista {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-}
-
-.marca {
-  display: grid;
-  place-items: center;
-  min-height: 92px;
-  padding: 1rem;
-  background-color: var(--blanco);
-  border: 1px solid var(--borde);
-  border-radius: var(--radio-chico);
-  color: var(--azul);
-  font-family: var(--fuente-titulos);
-  font-size: 1.25rem;
-  font-weight: 600;
-  text-align: center;
-}
-
-.marcas__aviso {
-  max-width: 70ch;
-  margin-top: 2rem;
-  color: var(--texto-suave);
-  font-size: 1.0625rem;
-  line-height: 1.55;
-}
-
-
-/* ---------------------------------------------------------
-   9. QUIÉN SOY
+   8. QUIÉN SOY
    --------------------------------------------------------- */
 .persona__interno {
   display: grid;
@@ -752,6 +718,44 @@ button {
 
 .persona__texto .seccion__titulo {
   margin-bottom: 0.5rem;
+}
+
+/* Fila del título con el círculo para la foto del dueño */
+.persona__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.persona__cabecera .seccion__titulo {
+  margin-bottom: 0;
+}
+
+.persona__retrato {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: clamp(84px, 9vw, 120px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  background-color: #E8EFF9;
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  color: var(--azul-medio);
+  box-shadow: var(--sombra);
+}
+
+.persona__retrato svg {
+  width: 42%;
+  height: 42%;
+}
+
+.persona__retrato img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .persona__nombre {
@@ -811,7 +815,7 @@ button {
 
 
 /* ---------------------------------------------------------
-   10. CONTACTO
+   9. CONTACTO
    --------------------------------------------------------- */
 .contacto__lista {
   display: grid;
@@ -899,7 +903,7 @@ button {
 
 
 /* ---------------------------------------------------------
-   11. PIE DE PÁGINA
+   10. PIE DE PÁGINA
    --------------------------------------------------------- */
 .pie {
   padding-block: 3rem 7rem;   /* El espacio inferior deja libre el botón flotante */
@@ -955,7 +959,7 @@ button {
 
 
 /* ---------------------------------------------------------
-   12. BOTÓN FLOTANTE DE WHATSAPP
+   11. BOTÓN FLOTANTE DE WHATSAPP
    --------------------------------------------------------- */
 .whatsapp-flotante {
   position: fixed;
@@ -1003,7 +1007,7 @@ button {
 
 
 /* ---------------------------------------------------------
-   13. VISOR DE TRABAJOS
+   12. VISOR DE TRABAJOS
    --------------------------------------------------------- */
 .visor-trabajos {
   position: fixed;
@@ -1227,14 +1231,14 @@ body.modal-abierto {
 
 
 /* ---------------------------------------------------------
-   14. ANIMACIONES DE DESPLAZAMIENTO
+   13. ANIMACIONES DE DESPLAZAMIENTO
    Las dos animaciones son una mejora: las clases que las
    activan las agrega JavaScript. Si el script no corre, o si
    el sistema pide menos movimiento, el contenido se ve
    directamente en su posición final.
    --------------------------------------------------------- */
 
-/* --- 14.1 Aparición suave al entrar en pantalla --- */
+/* --- 13.1 Aparición suave al entrar en pantalla --- */
 .revelar {
   opacity: 0;
   transform: translateY(18px);
@@ -1249,7 +1253,7 @@ body.modal-abierto {
   transform: none;
 }
 
-/* --- 14.2 Trabajos: las tarjetas se abren al entrar en pantalla --- */
+/* --- 13.2 Trabajos: las tarjetas se abren al entrar en pantalla --- */
 .trabajos__pin {
   position: relative;
 }
@@ -1297,7 +1301,7 @@ body.modal-abierto {
 
 
 /* ---------------------------------------------------------
-   15. MEDIA QUERIES
+   14. MEDIA QUERIES
    --------------------------------------------------------- */
 
 /* --- Tabletas y pantallas medianas --- */
@@ -1330,10 +1334,6 @@ body.modal-abierto {
 
   .trabajos__grilla {
     grid-template-columns: repeat(3, 1fr);
-  }
-
-  .marcas__lista {
-    grid-template-columns: repeat(4, 1fr);
   }
 
   .contacto__lista {
@@ -1463,7 +1463,7 @@ body.modal-abierto {
 
 
 /* ---------------------------------------------------------
-   16. MOVIMIENTO REDUCIDO
+   15. MOVIMIENTO REDUCIDO
    Toda la página queda quieta y visible: las transiciones se
    desactivan y los efectos de scroll no se activan.
    --------------------------------------------------------- */

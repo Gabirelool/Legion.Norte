@@ -404,7 +404,7 @@
 
   /* ---------------------------------------------------------
      6. APARICIÓN SUAVE AL DESPLAZARSE (IDA Y VUELTA)
-     Los elementos de Servicios, Marcas, Quién soy, Contacto y
+     Los elementos de Servicios, Quién soy, Contacto y
      Trabajos aparecen al entrar en pantalla y se ocultan al
      salir, así el efecto se repite al subir y bajar. La clase
      base la agrega este código: sin JavaScript todo se ve.
@@ -414,7 +414,7 @@
       return;
     }
 
-    var secciones = document.querySelectorAll("#servicios, #marcas, #quien-soy, #contacto, #trabajos");
+    var secciones = document.querySelectorAll("#servicios, #quien-soy, #contacto, #trabajos");
 
     if (!secciones.length) {
       return;
@@ -426,8 +426,6 @@
     var selectorGeneral = [
       ".seccion__encabezado",
       ".tarjeta:not(.trabajo)",
-      ".marca",
-      ".marcas__aviso",
       ".persona__figura",
       ".persona__texto",
       ".contacto__item",
@@ -666,8 +664,9 @@
 
   /* ---------------------------------------------------------
      8. BARRA DE PROGRESO DE LOS TÍTULOS
-     La barra azul sobre cada título crece con el avance de la
-     página: cuanto más abajo se está, más larga se ve.
+     La barra azul sobre cada título crece de forma proporcional
+     al avance de la página y queda completa al llegar a la
+     sección final de Contacto.
      --------------------------------------------------------- */
   (function () {
     var titulos = document.querySelectorAll(".seccion__titulo");
@@ -676,6 +675,7 @@
       return;
     }
 
+    var contacto = document.getElementById("contacto");
     var minimo = 28;
     var maximo = 112;
     var turno = 0;
@@ -683,7 +683,20 @@
     function pintar() {
       turno = 0;
 
-      var recorrido = document.documentElement.scrollHeight - window.innerHeight;
+      var maximoRecorrido = document.documentElement.scrollHeight - window.innerHeight;
+      var recorrido = maximoRecorrido;
+
+      if (contacto) {
+        // La barra se completa cuando Contacto llega a la altura de
+        // destino de la navegación (debajo del encabezado fijo).
+        var margen = parseFloat(window.getComputedStyle(contacto).scrollMarginTop) || 0;
+        var topeContacto = contacto.getBoundingClientRect().top + window.scrollY - margen;
+
+        if (topeContacto > 0) {
+          recorrido = Math.min(topeContacto, maximoRecorrido);
+        }
+      }
+
       var progreso = recorrido > 0 ? window.scrollY / recorrido : 1;
 
       if (progreso < 0) {

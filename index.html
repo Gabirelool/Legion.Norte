@@ -129,7 +129,6 @@
           <li><a href="#inicio">Inicio</a></li>
           <li><a href="#servicios">Servicios</a></li>
           <li><a href="#trabajos">Trabajos</a></li>
-          <li><a href="#marcas">Marcas</a></li>
           <li><a href="#quien-soy">Quién soy</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
@@ -360,33 +359,10 @@
     </section>
 
     <!-- =========================================================
-         5. MARCAS
-         ========================================================= -->
-    <section id="marcas" class="seccion">
-      <div class="contenedor">
-        <div class="seccion__encabezado">
-          <h2 class="seccion__titulo">Marcas</h2>
-          <p class="seccion__bajada">Trabajamos con todas las marcas de celulares.</p>
-        </div>
-
-        <ul class="marcas__lista" translate="no">
-          <li class="marca">Samsung</li>
-          <li class="marca">Apple</li>
-          <li class="marca">Huawei</li>
-          <li class="marca">Motorola</li>
-        </ul>
-
-        <p class="marcas__aviso">
-          Servicio técnico independiente. No estamos afiliados ni autorizados
-          por las marcas mencionadas.
-        </p>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         6. QUIÉN SOY
-         La foto disponible es la del taller. El retrato y el PDF
-         del título los puede agregar el dueño más adelante.
+         5. QUIÉN SOY
+         La foto disponible es la del taller. El retrato del dueño
+         se puede agregar en el círculo junto al título; el PDF del
+         título se puede sumar más adelante.
          ========================================================= -->
     <section id="quien-soy" class="seccion seccion--blanca">
       <div class="contenedor persona__interno">
@@ -403,7 +379,21 @@
         </figure>
 
         <div class="persona__texto">
-          <h2 class="seccion__titulo">Quién soy</h2>
+          <div class="persona__cabecera">
+            <h2 class="seccion__titulo">Quién soy</h2>
+
+            <!-- COMPLETAR: reemplazar este ícono por la foto del dueño.
+                 La imagen se recorta en círculo desde el CSS. -->
+            <div class="persona__retrato">
+              <svg viewBox="0 0 24 24" width="48" height="48" fill="none"
+                   stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                   stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path>
+              </svg>
+            </div>
+          </div>
+
           <p class="persona__nombre">Gonzalo Emanuel Espindola</p>
 
           <!-- COMPLETAR: subir el PDF a assets/docs/titulo.pdf -->
@@ -437,7 +427,7 @@
     </section>
 
     <!-- =========================================================
-         7. CONTACTO
+         6. CONTACTO
          ========================================================= -->
     <section id="contacto" class="seccion">
       <div class="contenedor">
@@ -534,7 +524,7 @@
   </main>
 
   <!-- =========================================================
-       8. PIE DE PÁGINA
+       7. PIE DE PÁGINA
        ========================================================= -->
   <footer class="pie">
     <div class="contenedor pie__interno">
@@ -543,7 +533,7 @@
         <p class="pie__copy">&copy; <time id="anio" datetime="2026">2026</time> Legión&nbsp;Norte</p>
         <p class="pie__nota">
           Servicio técnico independiente en Chaco, Argentina.
-          No afiliado a las marcas mencionadas.
+          No afiliado a ninguna marca.
         </p>
       </div>
 
@@ -552,7 +542,6 @@
           <li><a href="#inicio">Inicio</a></li>
           <li><a href="#servicios">Servicios</a></li>
           <li><a href="#trabajos">Trabajos</a></li>
-          <li><a href="#marcas">Marcas</a></li>
           <li><a href="#quien-soy">Quién soy</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
@@ -561,7 +550,7 @@
     </div>
 
     <!-- =========================================================
-         9. BOTÓN FLOTANTE DE WHATSAPP
+         8. BOTÓN FLOTANTE DE WHATSAPP
          Vive dentro del pie para quedar contenido en una región.
          Su posición fija lo mantiene en la esquina de la pantalla.
          ========================================================= -->
@@ -582,7 +571,7 @@
   </footer>
 
   <!-- =========================================================
-       10. VISOR DE TRABAJOS (modal)
+       9. VISOR DE TRABAJOS (modal)
        ========================================================= -->
   <div id="visor-trabajos" class="visor-trabajos" role="dialog" aria-modal="true"
        aria-hidden="true" aria-label="Visor de trabajos realizados" inert>
