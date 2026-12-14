@@ -451,7 +451,8 @@ button {
 .hero {
   position: relative;
   overflow: hidden;
-  padding-block: clamp(3.5rem, 8vw);
+  /* Sin padding vertical a propósito: el hero queda centrado al entrar. */
+  padding-block: 0;
   background-color: var(--azul);
   color: var(--blanco);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
@@ -469,31 +470,8 @@ button {
   min-width: 0;
 }
 
-/* Etiqueta superior del hero */
-.hero__etiqueta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.4rem 0.85rem;
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  border-radius: 999px;
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.hero__etiqueta::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--ambar);
-  flex: 0 0 auto;
-}
-
 .hero h1 {
-  margin-top: 1.25rem;
+  margin-top: 0;
   max-width: 14ch;
   font-size: clamp(2.4rem, 6vw, 3.8rem);
   color: var(--blanco);
@@ -1252,38 +1230,48 @@ body.modal-abierto {
   transform: none;
 }
 
-/* --- 14.2 Trabajos: tarjetas apiladas que se abren con el scroll --- */
+/* --- 14.2 Trabajos: las tarjetas se abren al entrar en pantalla --- */
 .trabajos__pin {
   position: relative;
 }
 
 /* La animación solo se activa en pantallas anchas, desde JavaScript. */
-.trabajos--animado {
-  padding-block: 0;
-}
-
-/* La altura extra es el recorrido de scroll que pide JavaScript. */
-.trabajos--animado .trabajos__pin {
-  height: calc(100vh - var(--alto-encabezado) + var(--recorrido, 90vh));
-  height: calc(100dvh - var(--alto-encabezado) + var(--recorrido, 90vh));
-}
-
-/* El escenario queda fijo mientras dura el recorrido. */
-.trabajos--animado .trabajos__escenario {
-  position: sticky;
-  top: var(--alto-encabezado);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: calc(100vh - var(--alto-encabezado));
-  height: calc(100dvh - var(--alto-encabezado));
-  padding-block: 1.5rem;
-  overflow: hidden;
-}
-
-/* Avisa al navegador que estas tarjetas se mueven con transform. */
 .trabajos--animado .trabajo {
+  transition:
+    transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--retraso-trabajo, 0ms);
   will-change: transform, opacity;
+}
+
+/* Estado inicial: las tres tarjetas apiladas en el centro de la grilla. */
+.trabajos--animado:not(.trabajos--abierto) .trabajo {
+  transform:
+    translate3d(var(--dx, 0px), var(--dy, 0px), 0)
+    rotate(var(--giro, 0deg))
+    scale(0.94);
+  opacity: 0.96;
+  pointer-events: none;
+}
+
+/* El texto aparece cuando la tarjeta ya está casi en su lugar. */
+.trabajos--animado .trabajo__titulo,
+.trabajos--animado .trabajo__detalle {
+  transition: opacity 420ms ease;
+  transition-delay: calc(var(--retraso-trabajo, 0ms) + 320ms);
+}
+
+.trabajos--animado:not(.trabajos--abierto) .trabajo__titulo,
+.trabajos--animado:not(.trabajos--abierto) .trabajo__detalle {
+  opacity: 0;
+}
+
+/* Al salir de pantalla se apilan otra vez sin animación: así el
+   efecto se repite cuando la sección vuelve a entrar. */
+.trabajos--sin-transicion .trabajo,
+.trabajos--sin-transicion .trabajo__titulo,
+.trabajos--sin-transicion .trabajo__detalle {
+  transition: none !important;
 }
 
 
@@ -1486,18 +1474,11 @@ body.modal-abierto {
     opacity: 1 !important;
   }
 
-  .trabajos--animado {
-    padding-block: clamp(3.5rem, 8vw, 6rem);
-  }
-
-  .trabajos--animado .trabajos__pin {
-    height: auto;
-  }
-
-  .trabajos--animado .trabajos__escenario {
-    position: static;
-    height: auto;
-    padding-block: 0;
-    overflow: visible;
+  .trabajos--animado .trabajo,
+  .trabajos--animado .trabajo__titulo,
+  .trabajos--animado .trabajo__detalle {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

@@ -9,7 +9,8 @@
    4) Actualiza el año del pie de página.
    5) Abre el visor de trabajos con navegación antes / después,
       foco atrapado y cierre accesible.
-   6) Hace aparecer los elementos de cada sección al desplazarse.
+   6) Hace aparecer y ocultar los elementos de cada sección al
+      desplazarse, así el efecto se repite al ir y volver.
    7) Abre las tarjetas de Trabajos con el scroll en pantallas anchas.
 
    Sin JavaScript, los enlaces de ancla y el contenido siguen
@@ -401,11 +402,11 @@
 
 
   /* ---------------------------------------------------------
-     6. APARICIÓN SUAVE AL DESPLAZARSE
-     Los elementos de Servicios, Marcas, Quién soy y Contacto
-     aparecen a medida que entran en pantalla. La clase base la
-     agrega este código, así que si el script no corre todo se
-     ve desde el principio.
+     6. APARICIÓN SUAVE AL DESPLAZARSE (IDA Y VUELTA)
+     Los elementos de Servicios, Marcas, Quién soy, Contacto y
+     Trabajos aparecen al entrar en pantalla y se ocultan al
+     salir, así el efecto se repite al subir y bajar. La clase
+     base la agrega este código: sin JavaScript todo se ve.
      --------------------------------------------------------- */
   (function () {
     if (prefiereMenosMovimiento.matches || !("IntersectionObserver" in window)) {
@@ -433,15 +434,19 @@
       ".trabajos__nota"
     ].join(", ");
 
-    var observador = new IntersectionObserver(function (entradas, observadorActual) {
-      entradas.forEach(function (entrada) {
-        if (!entrada.isIntersecting) {
-          return;
-        }
+    // En escritorio, las tarjetas de Trabajos las anima el bloque 7
+    // (se abren al entrar). En el resto de los casos aparecen con reveal.
+    var mqEscritorio = window.matchMedia("(min-width: 900px)");
 
-        // Cada elemento se anima una sola vez.
-        entrada.target.classList.add("revelar--visible");
-        observadorActual.unobserve(entrada.target);
+    var observador = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        // El efecto se repite: al salir de pantalla el elemento se
+        // vuelve a ocultar y aparece de nuevo al entrar.
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add("revelar--visible");
+        } else {
+          entrada.target.classList.remove("revelar--visible");
+        }
       });
     }, {
       rootMargin: "0px 0px -8% 0px",
@@ -456,47 +461,36 @@
         observador.observe(elemento);
       });
 
-      // En #trabajos, las tarjetas (.trabajo) solo revelan en móvil
-      // (cuando no hay animación de apilamiento).
-      if (seccion.id === "trabajos") {
-        var tarjetasTrabajo = seccion.querySelectorAll(".trabajo");
-        var esEscritorio = window.matchMedia("(min-width: 900px)").matches;
-        var hayAnimacionApilada = seccion.classList.contains("trabajos--animado");
-
-        if (!esEscritorio || !hayAnimacionApilada) {
-          tarjetasTrabajo.forEach(function (tarjeta, indice) {
-            tarjeta.style.setProperty("--revelar-retraso", Math.min(indice, 4) * 90 + "ms");
-            tarjeta.classList.add("revelar");
-            observador.observe(tarjeta);
-          });
-        }
+      // En #trabajos, las tarjetas (.trabajo) solo llevan reveal en
+      // celular/tablet. En escritorio las maneja el bloque 7, y la
+      // transición de .revelar no debe pisar sus transforms.
+      if (seccion.id === "trabajos" && !mqEscritorio.matches) {
+        seccion.querySelectorAll(".trabajo").forEach(function (tarjeta, indice) {
+          tarjeta.style.setProperty("--revelar-retraso", Math.min(indice, 4) * 90 + "ms");
+          tarjeta.classList.add("revelar");
+          observador.observe(tarjeta);
+        });
       }
     });
 
-    // Si cambia el modo de animación (resize), re-evaluar las tarjetas de trabajos.
-    var mqEscritorio = window.matchMedia("(min-width: 900px)");
+    // Si cambia el ancho, las tarjetas de Trabajos pasan de un modo
+    // al otro sin quedar ocultas ni con transiciones cruzadas.
     function reevalTarjetasTrabajo() {
       var seccionTrabajos = document.getElementById("trabajos");
       if (!seccionTrabajos) return;
 
-      var tarjetasTrabajo = seccionTrabajos.querySelectorAll(".trabajo");
-      var hayAnimacionApilada = seccionTrabajos.classList.contains("trabajos--animado");
-
-      tarjetasTrabajo.forEach(function (tarjeta) {
-        var yaRevelada = tarjeta.classList.contains("revelar--visible");
-        var tieneRevelar = tarjeta.classList.contains("revelar");
-
-        if (!hayAnimacionApilada && !tieneRevelar && !yaRevelada) {
-          // Móvil o sin animación: agregar reveal
-          tarjeta.classList.add("revelar");
-          observador.observe(tarjeta);
-        } else if (hayAnimacionApilada && tieneRevelar && !yaRevelada) {
-          // Se activó animación de apilamiento: quitar reveal
-          tarjeta.classList.remove("revelar");
+      seccionTrabajos.querySelectorAll(".trabajo").forEach(function (tarjeta) {
+        if (mqEscritorio.matches) {
+          // Escritorio: el bloque 7 maneja la tarjeta.
+          tarjeta.classList.remove("revelar", "revelar--visible");
           observador.unobserve(tarjeta);
-          // Asegurar que quede visible (la animación de apilamiento lo maneja)
+          tarjeta.style.removeProperty("--revelar-retraso");
           tarjeta.style.opacity = "";
           tarjeta.style.transform = "";
+        } else if (!tarjeta.classList.contains("revelar")) {
+          // Celular: aparece con el resto del contenido.
+          tarjeta.classList.add("revelar");
+          observador.observe(tarjeta);
         }
       });
     }
@@ -510,11 +504,11 @@
 
 
   /* ---------------------------------------------------------
-     7. TRABAJOS: TARJETAS QUE SE ABREN CON EL SCROLL
-     En pantallas anchas las tres tarjetas arrancan apiladas
-     en el centro y se separan hasta su grilla normal a medida
-     que se recorre la sección. El avance depende del scroll y
-     vuelve atrás al subir. Solo se mueven transform y opacidad.
+     7. TRABAJOS: TARJETAS QUE SE ABREN AL ENTRAR EN PANTALLA
+     En pantallas anchas las tres tarjetas arrancan apiladas en
+     el centro de la grilla. Cuando la sección empieza a verse,
+     se separan hasta su posición natural. Al salir vuelven a
+     apilarse (sin animación) para repetir el efecto al volver.
      --------------------------------------------------------- */
   (function () {
     var seccion = document.getElementById("trabajos");
@@ -523,206 +517,126 @@
       return;
     }
 
-    var encabezado = document.querySelector(".encabezado");
-    var pin = seccion.querySelector(".trabajos__pin");
-    var escenario = seccion.querySelector(".trabajos__escenario");
-    var contenido = escenario ? escenario.querySelector(".contenedor") : null;
     var grilla = seccion.querySelector(".trabajos__grilla");
     var tarjetas = seccion.querySelectorAll(".trabajo");
 
-    if (!encabezado || !pin || !escenario || !contenido || !grilla || !tarjetas.length) {
+    if (!grilla || !tarjetas.length) {
       return;
     }
 
     var pantallaAncha = window.matchMedia("(min-width: 900px)");
-    var activo = false;
-    var recorrido = 0;
-    var altoEncabezado = 0;
-    var posicionPin = 0;
-    var medidas = [];
-    var textos = [];
-    var turnoPintura = 0;
-    var turnoMedicion = 0;
+    var observador = null;
+    var turnoConfiguracion = 0;
 
-    // Cada tarjeta abre un poco después que la anterior.
-    var desfase = 0.12;
-    var duracion = 1 - desfase * (tarjetas.length - 1);
+    // Un giro mínimo distinto por tarjeta para que la pila no sea perfecta.
+    var giros = [-3, 1.8, -1.8];
 
-    // Referencias al texto de cada tarjeta.
-    textos = Array.prototype.map.call(tarjetas, function (tarjeta) {
-      return {
-        titulo: tarjeta.querySelector(".trabajo__titulo"),
-        detalle: tarjeta.querySelector(".trabajo__detalle")
-      };
-    });
+    function limpiar() {
+      seccion.classList.remove(
+        "trabajos--animado",
+        "trabajos--abierto",
+        "trabajos--sin-transicion"
+      );
 
-    function limpiarTransformaciones() {
-      Array.prototype.forEach.call(tarjetas, function (tarjeta, indice) {
-        tarjeta.style.transform = "";
-        tarjeta.style.opacity = "";
-        tarjeta.style.pointerEvents = "";
-
-        if (textos[indice].titulo) {
-          textos[indice].titulo.style.opacity = "";
-        }
-
-        if (textos[indice].detalle) {
-          textos[indice].detalle.style.opacity = "";
-        }
+      Array.prototype.forEach.call(tarjetas, function (tarjeta) {
+        tarjeta.style.removeProperty("--dx");
+        tarjeta.style.removeProperty("--dy");
+        tarjeta.style.removeProperty("--giro");
+        tarjeta.style.removeProperty("--retraso-trabajo");
       });
     }
 
     function medir() {
-      // El encabezado fijo cambia de alto según la pantalla.
-      altoEncabezado = encabezado.offsetHeight;
-      document.documentElement.style.setProperty("--alto-encabezado", altoEncabezado + "px");
+      // Se mide con las tarjetas en su posición natural y sin transición.
+      seccion.classList.add("trabajos--sin-transicion", "trabajos--abierto");
 
-      // Distancia de scroll que dura la animación.
-      var altoRecorrido = Math.round(window.innerHeight * 0.9);
-      pin.style.setProperty("--recorrido", altoRecorrido + "px");
-      recorrido = pin.offsetHeight - escenario.offsetHeight;
-
-      // Posición absoluta del pin (no cambia con el scroll).
-      posicionPin = pin.getBoundingClientRect().top + window.scrollY;
-
-      // Vuelve a la grilla natural para medir las posiciones.
-      limpiarTransformaciones();
-
-      // Centro del escenario (viewport visible), no de la grilla.
-      // Así todas las tarjetas convergen en el mismo punto.
-      var cajaEscenario = escenario.getBoundingClientRect();
-      var centroX = cajaEscenario.left + cajaEscenario.width / 2;
-      var centroY = cajaEscenario.top + cajaEscenario.height / 2;
-      var giros = [-3, 1.8, -1.8];
-
-      medidas = Array.prototype.map.call(tarjetas, function (tarjeta, indice) {
-        var caja = tarjeta.getBoundingClientRect();
-
-        return {
-          // Distancia desde la posición natural hasta el centro del escenario.
-          x: centroX - (caja.left + caja.width / 2),
-          y: centroY - (caja.top + caja.height / 2) + (indice - 1) * 10,
-          giro: typeof giros[indice] === "number" ? giros[indice] : 0
-        };
-      });
-    }
-
-    function actualizar() {
-      turnoPintura = 0;
-
-      if (!activo || !recorrido) {
-        return;
-      }
-
-      var progreso = (altoEncabezado + window.scrollY - posicionPin) / recorrido;
-
-      if (progreso < 0) {
-        progreso = 0;
-      } else if (progreso > 1) {
-        progreso = 1;
-      }
+      var cajaGrilla = grilla.getBoundingClientRect();
+      var centroX = cajaGrilla.left + cajaGrilla.width / 2;
+      var centroY = cajaGrilla.top + cajaGrilla.height / 2;
 
       Array.prototype.forEach.call(tarjetas, function (tarjeta, indice) {
-        var medida = medidas[indice];
+        var caja = tarjeta.getBoundingClientRect();
 
-        if (!medida) {
-          return;
-        }
-
-        // Avance propio de cada tarjeta, con su pequeño retraso.
-        var propio = (progreso - indice * desfase) / duracion;
-
-        if (propio < 0) {
-          propio = 0;
-        } else if (propio > 1) {
-          propio = 1;
-        }
-
-        // Curva suave: arranca rápido y frena al final.
-        var avance = 1 - Math.pow(1 - propio, 3);
-        var resto = 1 - avance;
-
-        tarjeta.style.transform =
-          "translate3d(" + (medida.x * resto).toFixed(1) + "px, " +
-          (medida.y * resto).toFixed(1) + "px, 0) " +
-          "rotate(" + (medida.giro * resto).toFixed(2) + "deg) " +
-          "scale(" + (1 - 0.07 * resto).toFixed(3) + ")";
-
-        tarjeta.style.opacity = (1 - 0.06 * resto).toFixed(3);
-
-        // El texto aparece recién cuando la tarjeta está casi en su
-        // lugar: así las descripciones no se pisan entre sí.
-        var opacidadTexto = (avance - 0.7) / 0.2;
-
-        if (opacidadTexto < 0) {
-          opacidadTexto = 0;
-        } else if (opacidadTexto > 1) {
-          opacidadTexto = 1;
-        }
-
-        if (textos[indice].titulo) {
-          textos[indice].titulo.style.opacity = opacidadTexto.toFixed(2);
-        }
-
-        if (textos[indice].detalle) {
-          textos[indice].detalle.style.opacity = opacidadTexto.toFixed(2);
-        }
-
-        // Mientras están apiladas, las tarjetas tapadas no reciben
-        // toques: así no se abre un trabajo por error.
-        tarjeta.style.pointerEvents = propio < 0.85 ? "none" : "";
+        tarjeta.style.setProperty(
+          "--dx",
+          (centroX - (caja.left + caja.width / 2)).toFixed(1) + "px"
+        );
+        tarjeta.style.setProperty(
+          "--dy",
+          (centroY - (caja.top + caja.height / 2) + (indice - 1) * 8).toFixed(1) + "px"
+        );
+        tarjeta.style.setProperty("--giro", (giros[indice] || 0) + "deg");
+        tarjeta.style.setProperty("--retraso-trabajo", (indice * 90) + "ms");
       });
+
+      // Vuelve al estado apilado antes de habilitar las transiciones.
+      seccion.classList.remove("trabajos--abierto");
+      void seccion.offsetWidth; // fuerza el cálculo de estilos
+      seccion.classList.remove("trabajos--sin-transicion");
     }
 
-    function pedirPintura() {
-      if (turnoPintura) {
+    function observar() {
+      if (!("IntersectionObserver" in window)) {
         return;
       }
 
-      turnoPintura = window.requestAnimationFrame(actualizar);
-    }
+      observador = new IntersectionObserver(
+        function (entradas) {
+          entradas.forEach(function (entrada) {
+            if (entrada.isIntersecting) {
+              // La sección ya se ve: las tarjetas van a su lugar.
+              seccion.classList.add("trabajos--abierto");
+              return;
+            }
 
-    function desactivar() {
-      activo = false;
-      seccion.classList.remove("trabajos--animado");
-      pin.style.removeProperty("--recorrido");
-      limpiarTransformaciones();
+            // Al salir se apilan otra vez, sin animación, para que el
+            // efecto se repita cuando la sección vuelva a entrar.
+            seccion.classList.add("trabajos--sin-transicion");
+            seccion.classList.remove("trabajos--abierto");
+            void seccion.offsetWidth;
+            seccion.classList.remove("trabajos--sin-transicion");
+          });
+        },
+        {
+          rootMargin: "0px 0px -10% 0px",
+          threshold: 0.9
+        }
+      );
+
+      observador.observe(grilla);
     }
 
     function configurar() {
-      turnoMedicion = 0;
+      turnoConfiguracion = 0;
 
-      var corresponde = pantallaAncha.matches && !prefiereMenosMovimiento.matches;
+      var corresponde =
+        pantallaAncha.matches &&
+        !prefiereMenosMovimiento.matches &&
+        "IntersectionObserver" in window;
 
-      if (corresponde) {
-        seccion.classList.add("trabajos--animado");
-
-        // Si el contenido no entra en la pantalla, se prefiere la
-        // grilla natural antes que recortar tarjetas.
-        if (contenido.offsetHeight > escenario.clientHeight - 32) {
-          corresponde = false;
-        }
+      if (observador) {
+        observador.disconnect();
+        observador = null;
       }
 
       if (!corresponde) {
-        desactivar();
+        limpiar();
         return;
       }
 
-      activo = true;
+      seccion.classList.add("trabajos--animado");
       medir();
-      actualizar();
+      observar();
     }
 
     function pedirConfiguracion() {
-      if (turnoMedicion) {
+      if (turnoConfiguracion) {
         return;
       }
 
-      turnoMedicion = window.requestAnimationFrame(configurar);
+      turnoConfiguracion = window.requestAnimationFrame(configurar);
     }
 
-    window.addEventListener("scroll", pedirPintura, { passive: true });
     window.addEventListener("resize", pedirConfiguracion);
     window.addEventListener("load", pedirConfiguracion);
 
@@ -738,7 +652,7 @@
       prefiereMenosMovimiento.addListener(pedirConfiguracion);
     }
 
-    // Las tipografías tardan en cargar y cambian el alto de las tarjetas.
+    // Las tipografías tardan en cargar y cambian el tamaño de las tarjetas.
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(pedirConfiguracion);
     }
