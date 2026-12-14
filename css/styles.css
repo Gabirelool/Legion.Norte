@@ -818,24 +818,28 @@ button {
    9. CONTACTO
    --------------------------------------------------------- */
 .contacto__lista {
-  display: grid;
-  gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
 .contacto__item {
   display: flex;
+  align-items: center;
   gap: 1rem;
-  padding: 1.25rem;
-  background-color: var(--blanco);
-  border: 1px solid var(--borde);
-  border-radius: var(--radio);
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.contacto__item:last-child {
+  border-bottom: none;
 }
 
 .contacto__icono {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   flex: 0 0 auto;
   background-color: var(--papel);
   border: 1px solid var(--borde);
@@ -844,14 +848,14 @@ button {
 }
 
 .contacto__icono svg {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
 }
 
 .contacto__dato {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.15rem;
   min-width: 0;
 }
 
@@ -883,22 +887,25 @@ button {
   color: var(--azul-oscuro);
 }
 
-.contacto__dato .contacto__nota {
-  color: var(--texto-suave);
-  font-size: 1.0625rem;
-}
+@media (min-width: 700px) {
+  .contacto__lista {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+  }
 
-.contacto__acciones {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 2rem;
-}
+  .contacto__item {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 1rem 1.5rem;
+    border-bottom: none;
+    border-left: 1px solid var(--borde);
+  }
 
-.contacto__ayuda {
-  color: var(--texto-suave);
-  font-size: 1.0625rem;
+  .contacto__item:first-child {
+    padding-left: 0;
+    border-left: none;
+  }
 }
 
 
@@ -1334,11 +1341,6 @@ body.modal-abierto {
 
   .trabajos__grilla {
     grid-template-columns: repeat(3, 1fr);
-  }
-
-  .contacto__lista {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem;
   }
 
   .pie__interno {

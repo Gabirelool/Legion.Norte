@@ -429,7 +429,6 @@
       ".persona__figura",
       ".persona__texto",
       ".contacto__item",
-      ".contacto__acciones",
       ".trabajos__nota"
     ].join(", ");
 
