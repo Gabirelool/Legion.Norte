@@ -469,8 +469,9 @@ button {
 .hero {
   position: relative;
   overflow: hidden;
-  /* Sin padding vertical a propósito: el hero queda centrado al entrar. */
-  padding-block: 0;
+  /* Mismo aire arriba y abajo en celular (en escritorio se anula para
+     que la foto del celular ocupe todo el alto del hero). */
+  padding-block: 2.5rem;
   background-color: var(--azul);
   color: var(--blanco);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
@@ -1325,7 +1326,8 @@ body.modal-abierto {
 /* --- Tabletas y pantallas medianas --- */
 
 @media (max-width: 400px) {
-    .hero__foto {
+    .hero__foto,
+    .hero__vitrina {
         display: none;
     }
 }
@@ -1457,6 +1459,10 @@ body.modal-abierto {
 
   .navegacion__lista a:hover::after {
     transform: scaleX(1);
+  }
+
+  .hero {
+    padding-block: 0;
   }
 
   .hero__interno {
