@@ -1,8 +1,0 @@
-﻿TÍTULO HABILITANTE
-==================
-Guardá acá el PDF del título con este nombre exacto:
-
-  titulo.pdf
-
-La página ya tiene el enlace armado a assets/docs/titulo.pdf.
-Cuando el archivo esté en esta carpeta, el enlace va a funcionar.

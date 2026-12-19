@@ -1,0 +1,7 @@
+# Archivos internos de OpenCode / agentes: no publicar en el deploy
+.agents/
+skills-lock.json
+
+# Notas internas del proyecto: no publicar en el deploy
+assets/docs/LEEME.txt
+assets/img/trabajos/LEEME.txt

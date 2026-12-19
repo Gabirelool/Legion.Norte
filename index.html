@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <!-- Cabeceras de seguridad (solo lo que funciona en <meta>).
+       El resto (X-Content-Type-Options, X-Frame-Options, frame-ancestors) va en _headers para Cloudflare Pages. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; upgrade-insecure-requests; base-uri 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
   <!-- =========================================================
        DATOS BÁSICOS DE LA PÁGINA
        ========================================================= -->
