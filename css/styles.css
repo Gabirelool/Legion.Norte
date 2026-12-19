@@ -695,6 +695,7 @@ button {
 }
 
 .persona__figura {
+  order: 2;              /* En celular va al final de la sección */
   margin: 0;
 }
 
@@ -714,6 +715,7 @@ button {
 }
 
 .persona__texto {
+  order: 1;              /* En celular va antes que la foto del taller */
   min-width: 0;
 }
 
@@ -1477,6 +1479,12 @@ body.modal-abierto {
   .persona__interno {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 4rem;
+  }
+
+  /* En escritorio vuelve el orden original: foto a la izquierda, texto a la derecha */
+  .persona__figura,
+  .persona__texto {
+    order: 0;
   }
 }
 
